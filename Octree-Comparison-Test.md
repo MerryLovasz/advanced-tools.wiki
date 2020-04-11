@@ -11,10 +11,16 @@ The scene consists of a closed environment in which multiple objects collide in 
 
 This prototype was based on the quadtree example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
 
-**Evaluation Proposal:** implement an Octree in C++ that uses AABB and OBB collisions and compare the FPS using different collider combinations (AABB x AABB, AABB x OBB, OBB x OBB) with different amounts of objects.
+**Evaluation Proposal:** Implement an Octree in C++ that uses AABB and OBB collisions and compare the FPS using different collider combinations (AABB x AABB, AABB x OBB, OBB x OBB) with different amounts of objects.
 
-**Relevance:** 
+**Relevance:** Octrees are widely used in the game industry for multiple purposes. The games Subnautica (Bötel, 2017) and Avoyd (Binks, 2014) use octrees to store terrain data. The Unreal Engine game engine uses octrees to accelerate spatial queries against mesh (Unreal Engine, n.d.). A study has been done proving that an octree can be used as a method for voxelizing triangular mesh model (Jia, Qin, & Chen, 2007). Octrees can even be used for textures (Benson & Davis, 2002) and simulating water and smoke (Losasso, Gibou, & Fedkiw, 2004).
 
+* Benson, D., & Davis, J. (2002). Octree textures. ACM Transactions on Graphics, 785-790.
+* Binks, D. (2014, January 12). Octree streaming. Retrieved from Enkisoftware: https://www.enkisoftware.com/devlogpost-20140112-1-Octree_streaming
+* Bötel, J. (2017). Terrain data format. Retrieved from Unknown Worlds: https://unknownworlds.com/subnautica/terrain-data-format/
+* Jia, J., Qin, Z., & Chen, J. (2007). A New Method on Voxelizing Triangular Mesh Model. Information Technology Journal, 1286-1289.
+* Losasso, F., Gibou, F., & Fedkiw, R. (2004). Simulating water and smoke with an octree data structure. SIGGRAPH '04: ACM SIGGRAPH 2004 Papers, 457-462.
+* Unreal Engine. (n.d.). Octree. Retrieved from Unreal Engine: https://docs.unrealengine.com/en-US/API/Plugins/EditableMesh/UEditableMesh/Octree/index.html
 
 
 ### Comparing AABB x OBB Colliders
