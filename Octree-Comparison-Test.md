@@ -27,9 +27,9 @@ This prototype was based on the quadtree example given by a Saxion teacher. The 
 
 For this test, the different colliders were tested, to see how the performance of the octree would respond to them. AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were dynamic cubes.
 
-![test](https://i.gyazo.com/206e1bc0aa34ea6f81234549f9e05025.png)
+![test](https://i.gyazo.com/7137b376be0a0e193f7de4cbdb710db8.png)
 
-![test](https://i.gyazo.com/443edce074dd49bc43fcb03f56014f02.png)
+![test2](https://i.gyazo.com/7b898aa1e1e0a10991f689cec987d002.png)
 
 **Analysis**
 
