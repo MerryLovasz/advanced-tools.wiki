@@ -1,13 +1,13 @@
 ![Left: Recursive subdivision of a cube into octants. Right: The corresponding octree.](https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Octree2.svg/1200px-Octree2.svg.png)
 
-### Scene Information
+### Description
 Spatial partitioning is a method of collision detection. It divides the 2D or 3D world space into smaller parts. This means that instead of having to check if an object touches another object that is located anywhere in game world, it only has to check if an object touches another object located in the space around it that the spatial partitioning created. Forms of spatial partitioning are a uniform grid, a quadtree, an octree, a K-D tree, and a BSP tree.
 
 The main idea of an octree is to divide an axis aligned square space into smaller axis aligned square spaces. The starting square is called the root node, and all the smaller squares are child nodes of the root node. An octree creates 8 smaller cubes when it divides. Hence, the names; oct = eight. In the image above on the left you can see the recursive subdivision of a cube into octants, with on the right the corresponding octree. The more times it divides itself, the more levels it has.
 
 For this project, two different collision detection systems will be used, Axis-Aligned Bounding Box (AABB) and Oriented Bounding Box (OBB). AABB creates a non-perfectly fitted axis aligned box around an object, while an OBB creates a perfectly fitted box that takes rotation into consideration. 
 
-The scene consists of a closed environment in which multiple objects collide in an octree for a X number of frame
+The scene consists of a closed environment in which multiple objects collide in an octree for 5 seconds. 
 
 This prototype was based on the quadtree example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
 
@@ -18,12 +18,14 @@ This prototype was based on the quadtree example given by a Saxion teacher. The 
 * Benson, D., & Davis, J. (2002). Octree textures. ACM Transactions on Graphics, 785-790.
 * Binks, D. (2014, January 12). Octree streaming. Retrieved from Enkisoftware: https://www.enkisoftware.com/devlogpost-20140112-1-Octree_streaming
 * Bötel, J. (2017). Terrain data format. Retrieved from Unknown Worlds: https://unknownworlds.com/subnautica/terrain-data-format/
-* Jia, J., Qin, Z., & Chen, J. (2007). A New Method on Voxelizing Triangular Mesh Model. Information Technology Journal, 1286-1289.
-* Losasso, F., Gibou, F., & Fedkiw, R. (2004). Simulating water and smoke with an octree data structure. SIGGRAPH '04: ACM SIGGRAPH 2004 Papers, 457-462.
+* Jia, J., Qin, Z., & Chen, J. (2007). A New Method on Voxelizing Triangular Mesh Model. _Information Technology Journal_, 1286-1289.
+* Losasso, F., Gibou, F., & Fedkiw, R. (2004). Simulating water and smoke with an octree data structure._ SIGGRAPH '04: ACM SIGGRAPH 2004 Papers_, 457-462.
 * Unreal Engine. (n.d.). Octree. Retrieved from Unreal Engine: https://docs.unrealengine.com/en-US/API/Plugins/EditableMesh/UEditableMesh/Octree/index.html
 
 
 ### Comparing AABB x OBB Colliders
+
+For this test, the different colliders were tested, to see how the performance of the octree would respond to them. AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were dynamic cubes.
 
 **Analysis**
 
