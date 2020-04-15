@@ -5,9 +5,7 @@ Spatial partitioning is a method of collision detection. It divides the 2D or 3D
 
 The main idea of an octree is to divide an axis aligned square space into smaller axis aligned square spaces. The starting square is called the root node, and all the smaller squares are child nodes of the root node. An octree creates 8 smaller cubes when it divides. Hence, the names; oct = eight. In the image above on the left you can see the recursive subdivision of a cube into octants, with on the right the corresponding octree. The more times it divides itself, the more levels it has.
 
-For this project, two different collision detection systems will be used, Axis-Aligned Bounding Box (AABB) and Oriented Bounding Box (OBB). AABB creates a non-perfectly fitted axis aligned box around an object, while an OBB creates a perfectly fitted box that takes rotation into consideration. 
-
-The scene consists of a closed environment in which multiple objects collide in an octree for 5 seconds. 
+The scene used for testing consists of a closed environment in which multiple objects collide in an octree for 5 seconds. 
 
 This prototype was based on the quadtree example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
 
@@ -25,7 +23,8 @@ This prototype was based on the quadtree example given by a Saxion teacher. The 
 
 ### Comparing AABB x OBB Colliders
 
-For this test, the different colliders were tested, to see how the performance of the octree would respond to them. Cases: AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were dynamic cubes.
+For this project, two different collision detection systems were used, Axis-Aligned Bounding Box (AABB) and Oriented Bounding Box (OBB). AABB creates a non-perfectly fitted axis aligned box around an object, while an OBB creates a perfectly fitted box that takes rotation into consideration. 
+For this test, the different colliders were tested, to see how the performance of the octree would respond to them. Cases: AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were cubes moving in a random direction.
 
 ![ChartCollidersTest](https://i.gyazo.com/7b898aa1e1e0a10991f689cec987d002.png) 
 
@@ -42,6 +41,8 @@ The results make sense, since calculating an AABB is much easier and less intens
 The application used for these tests uses a lot of cubes that do not rotate, so AABB is good to use for this app, and will be used from now on.
 
 ### Comparing Different Octree Levels
+
+![Level Tests Chart](https://i.gyazo.com/8f89674d5b2f6af55222dfd9991cce56.png)
 
 **Analysis**
 
