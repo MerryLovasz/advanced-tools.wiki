@@ -39,6 +39,8 @@ When using a mix of AABB's and OBB's, the results show that the FPS is higher th
 
 The results make sense, since calculating an AABB is much easier and less intensive than an OBB, because it is less accurate. Which collider should be used depends on the application and what kind objects it uses. Does it use a lot of objects that do not change rotation and do not require super precise collision detection? Then AABB is the way to go. If the app needs precise collision and does not use more than 1500 objects, OBB should be the one used.
 
+The application used for these tests uses a lot of cubes that do not rotate, so AABB is good to use for this app, and will be used from now on.
+
 ### Comparing Different Octree Levels
 
 **Analysis**
