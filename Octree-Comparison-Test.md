@@ -1,13 +1,17 @@
 ![Left: Recursive subdivision of a cube into octants. Right: The corresponding octree.](https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Octree2.svg/1200px-Octree2.svg.png)
 
 ### Description
-Spatial partitioning is a method of collision detection. It divides the 2D or 3D world space into smaller parts. This means that instead of having to check if an object touches another object that is located anywhere in game world, it only has to check if an object touches another object located in the space around it that the spatial partitioning created. Forms of spatial partitioning are a uniform grid, a quadtree, an octree, a K-D tree, and a BSP tree.
+***
+
+Spatial partitioning is a method of collision detection. It divides the 2D or 3D world space into smaller parts. This means that instead of having to check if an object touches any other object that is located anywhere in game world, it only has to check if that object touches another object located in the space that the spatial partitioning created. Forms of spatial partitioning are a uniform grid, a quadtree, an octree, a K-D tree, and a BSP tree.
 
 The main idea of an octree is to divide an axis aligned square space into smaller axis aligned square spaces. The starting square is called the root node, and all the smaller squares are child nodes of the root node. An octree creates 8 smaller cubes when it divides. Hence, the names; oct = eight. In the image above on the left you can see the recursive subdivision of a cube into octants, with on the right the corresponding octree. The more times it divides itself, the more levels it has.
 
-The scene used for testing consists of a closed environment in which multiple objects collide in an octree for 5 seconds. 
+The performance of an octree depends on multiple factors, including the amount of levels and objects it has, and what type of collision detection is uses. 
 
-This prototype was based on the quadtree example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
+Two different types of tests have been conducted to see how the performance was impacted. The scene used for testing consists of a closed environment in which multiple objects collide in an octree for 5 seconds. 
+
+The prototype was based on a quadtree with AABB example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). The OBB was built based on [this tutorial](https://www.gamasutra.com/view/feature/131790/simple_intersection_tests_for_games.php?page=5) from Gamasutra. See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
 
 **Evaluation Proposal:** Implement an Octree in C++ that uses AABB and OBB collisions and compare the FPS using different collider combinations (AABB x AABB, AABB x OBB, OBB x OBB) with different amounts of objects.
 
@@ -23,8 +27,10 @@ This prototype was based on the quadtree example given by a Saxion teacher. The 
 
 ### Comparing AABB x OBB Colliders
 
+***
+
 For this project, two different collision detection systems were used, Axis-Aligned Bounding Box (AABB) and Oriented Bounding Box (OBB). AABB creates a non-perfectly fitted axis aligned box around an object, while an OBB creates a perfectly fitted box that takes rotation into consideration. 
-For this test, the different colliders were tested, to see how the performance of the octree would respond to them. Cases: AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were cubes moving in a random direction.
+For this test, the different colliders were tested to see how the performance of the octree would respond to them. Cases: AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were cubes moving in a random direction.
 
 ![ChartCollidersTest](https://i.gyazo.com/7b898aa1e1e0a10991f689cec987d002.png) 
 
@@ -41,6 +47,8 @@ The results make sense, since calculating an AABB is much easier and less intens
 The application used for these tests uses a lot of cubes that do not rotate, so AABB is good to use for this app, and will be used from now on.
 
 ### Comparing Different Octree Levels
+
+***
 
 For this test, 6 different octree levels were tested, all with 500, 1000, 1500, 2000, and 2500 objects. The objects were dynamic cubes with AABB colliders.
 
