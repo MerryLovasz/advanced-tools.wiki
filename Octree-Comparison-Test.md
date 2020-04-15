@@ -28,7 +28,7 @@ For this test, the different colliders were tested, to see how the performance o
 
 ![ChartCollidersTest](https://i.gyazo.com/7b898aa1e1e0a10991f689cec987d002.png) 
 
-The chart shows the results for the average FPS in 12 different combinations of colliders and object count.
+The chart shows the results for the average FPS in 12 different combinations of colliders and object counts.
 
 **Analysis**
 
@@ -42,9 +42,16 @@ The application used for these tests uses a lot of cubes that do not rotate, so 
 
 ### Comparing Different Octree Levels
 
+For this test, 6 different octree levels were tested, all with 500, 1000, 1500, 2000, and 2500 objects. The objects were dynamic cubes with AABB colliders.
+
 ![Level Tests Chart](https://i.gyazo.com/8f89674d5b2f6af55222dfd9991cce56.png)
+
+The chart above shows the results for the average FPS in 30 combinations of octree levels and object counts.
 
 **Analysis**
 
+The FPS is good for all cases except for all of the level 6 cases and the level 1 with 2500 objects case. If there are more than 2000 objects, the octree needs more than one level.
 
+The more levels an octree has, the more nodes the octree needs to create and sort items in. This affects the performance of the app. This is worth it if there are a lot of objects, since then the app does not have to run all the possible collisions, but after a certain point, creating more levels impacts the FPS in such a negative way that that does not matter anymore, as shown in the chart with the level 6 cases. 
 
+So, the amount of levels an octree should have depends on the the amount of objects. If there are more than 2000 objects, the level should be more than 1, but never more than 5. For the current application, the level should be 3 or 4, since the tests show that the FPS is highest for all the different object counts with those levels.
