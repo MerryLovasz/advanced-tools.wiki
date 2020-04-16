@@ -7,13 +7,13 @@ Spatial partitioning is a method of collision detection. It divides the 2D or 3D
 
 The main idea of an octree is to divide an axis aligned square space into smaller axis aligned square spaces. The starting square is called the root node, and all the smaller squares are child nodes of the root node. An octree creates 8 smaller cubes when it divides. Hence, the names; oct = eight. In the image above on the left you can see the recursive subdivision of a cube into octants, with on the right the corresponding octree. The more times it divides itself, the more levels it has.
 
-The performance of an octree depends on multiple factors, including the amount of levels and objects it has, and what type of collision detection it uses. 
+The performance of an octree depends on multiple factors, including the amount of levels and objects it has, and what type of colliders it uses. 
 
 Two different types of tests have been conducted to see how the performance was impacted. The scene used for testing consists of a closed environment in which multiple objects collide in an octree for 5 seconds. 
 
-The prototype was based on a quadtree with AABB example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). The OBB was built based on [this tutorial](https://www.gamasutra.com/view/feature/131790/simple_intersection_tests_for_games.php?page=5) from Gamasutra. See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
+The prototype is based on a quadtree with AABB example given by a Saxion teacher. The teacher created a quadtree in a custom c# engine. The quadtree was then made into an octree by adding another dimension. After that, the code was translated into c++ to put into the custom c++ engine (Micro Game Engine). The OBB was built based on [this tutorial](https://www.gamasutra.com/view/feature/131790/simple_intersection_tests_for_games.php?page=5) from Gamasutra. See the source code [here.](https://github.com/MerryLovasz/advanced-tools/tree/Development)
 
-**Evaluation Proposal:** Implement an Octree in C++ that uses AABB and OBB collisions and compare the FPS using different collider combinations (AABB x AABB, AABB x OBB, OBB x OBB) with different amounts of objects.
+**Evaluation Proposal:** Implement an octree in C++ that uses AABB and OBB collisions and compare the FPS using different collider combinations (AABB x AABB, AABB x OBB, OBB x OBB) with different amounts of objects.
 
 **Relevance:** Octrees are widely used in the game industry for multiple purposes. The games Subnautica (Bötel, 2017) and Avoyd (Binks, 2014) use octrees to store terrain data. The Unreal Engine game engine uses octrees to accelerate spatial queries against mesh (Unreal Engine, n.d.). A study has been done proving that an octree can be used as a method for voxelizing triangular mesh model (Jia, Qin, & Chen, 2007), and octrees can even be used for textures (Benson & Davis, 2002) and simulating water and smoke (Losasso, Gibou, & Fedkiw, 2004).
 
@@ -42,11 +42,11 @@ The chart shows the results for the average FPS in 12 different combinations of 
 
 **Analysis**
 
-The chart shows that the FPS has a stable (above 60 FPS) linear decline when using AABB's no matter the object count, but when using more than 1500 objects that use an OBB collider, the FPS drops below 50. Anything under 60 FPS is unacceptable for an application, thus, OBB's should only be used when there are 1500 objects or less. 
+The chart shows that the FPS has a stable (above 60 FPS) linear decline when using AABB's no matter the object count, but when using more than 1500 objects that use an OBB collider, the FPS drops below 50. Anything under 60 FPS is unacceptable for the application, thus, OBB's should only be used when there are 1500 objects or less. 
 
 When using a mix of AABB's and OBB's, the results show that the FPS is higher than just using OBB's, but lower than when just using AABB's. For 500 to 1500 objects, the FPS is the averaged FPS from the separate AABB and OBB tests'.
 
-The results are expected, since calculating an AABB is much easier and less intensive than an OBB, because an AABB less accurate. Which collider should be used depends on the application and what kind objects it uses. Does it use a lot of objects that do not change rotation and do not require super precise collision detection? Then AABB is the way to go. If the app needs precise collision and does not use more than 1500 objects, OBB should be the one used.
+The results are expected, since calculating an AABB is much easier and less intensive than an OBB, because an AABB is less accurate. Which collider should be used depends on the application and what kind objects it uses. Does it use a lot of objects that do not change rotation and do not require super precise collision detection? Then AABB is the way to go. If the app needs precise collision and does not use more than 1500 objects, OBB should be the one used.
 
 The application used for these tests uses a lot of cubes that do not rotate, so AABB is good to use for this app, and will be used from now on.
 
