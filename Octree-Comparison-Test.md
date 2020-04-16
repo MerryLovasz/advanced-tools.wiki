@@ -30,7 +30,11 @@ The prototype was based on a quadtree with AABB example given by a Saxion teache
 ***
 
 For this project, two different collision detection systems were used, Axis-Aligned Bounding Box (AABB) and Oriented Bounding Box (OBB). AABB creates a non-perfectly fitted axis aligned box around an object, while an OBB creates a perfectly fitted box that takes rotation into consideration. 
-For this test, the different colliders were tested to see how the performance of the octree would respond to them. Cases: AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were cubes moving in a random direction.
+For this test, the different colliders were tested to see how the performance of the octree would respond to them. 
+
+Cases: AABB against AABB, OBB against OBB, and a mix consisting of 50% AABB and 50% OBB. 
+
+Each case was tested with 500, 1000, 1500, and 2000 objects. All the objects were cubes moving in a random direction.
 
 ![ChartCollidersTest](https://i.gyazo.com/7b898aa1e1e0a10991f689cec987d002.png) 
 
@@ -38,7 +42,7 @@ The chart shows the results for the average FPS in 12 different combinations of 
 
 **Analysis**
 
-The chart shows that the FPS stays stable when using AABB's no matter the object count, but when using more than 1500 objects that use an OBB collider, the fps drops below 50. Anything under 60 FPS is unacceptable for an application, thus, OBB's should only be used when there are 1500 objects or less. 
+The chart shows that the FPS is a stable (Above 60 FPS) linear decline when using AABB's no matter the object count, but when using more than 1500 objects that use an OBB collider, the fps drops below 50. Anything under 60 FPS is unacceptable for an application, thus, OBB's should only be used when there are 1500 objects or less. 
 
 When using a mix of AABB's and OBB's, the results show that the FPS is higher than just using OBB's, but lower than when just using AABB's. For 500 to 1500 objects, the FPS is right in the middle of the difference in fps from only using AABB's and OBB's. 
 
