@@ -21,7 +21,7 @@ The prototype was based on a quadtree with AABB example given by a Saxion teache
 * Binks, D. (2014, January 12). Octree streaming. Retrieved from Enkisoftware: https://www.enkisoftware.com/devlogpost-20140112-1-Octree_streaming
 * Bötel, J. (2017). Terrain data format. Retrieved from Unknown Worlds: https://unknownworlds.com/subnautica/terrain-data-format/
 * Jia, J., Qin, Z., & Chen, J. (2007). A New Method on Voxelizing Triangular Mesh Model. _Information Technology Journal_, 1286-1289.
-* Losasso, F., Gibou, F., & Fedkiw, R. (2004). Simulating water and smoke with an octree data structure._ SIGGRAPH '04: ACM SIGGRAPH 2004 Papers_, 457-462.
+* Losasso, F., Gibou, F., & Fedkiw, R. (2004). Simulating water and smoke with an octree data structure. _SIGGRAPH '04: ACM SIGGRAPH 2004 Papers_, 457-462.
 * Unreal Engine. (n.d.). Octree. Retrieved from Unreal Engine: https://docs.unrealengine.com/en-US/API/Plugins/EditableMesh/UEditableMesh/Octree/index.html
 
 
@@ -42,7 +42,7 @@ The chart shows the results for the average FPS in 12 different combinations of 
 
 **Analysis**
 
-The chart shows that the FPS has a stable (above 60 FPS) linear decline when using AABB's no matter the object count, but when using more than 1500 objects that use an OBB collider, the fps drops below 50. Anything under 60 FPS is unacceptable for an application, thus, OBB's should only be used when there are 1500 objects or less. 
+The chart shows that the FPS has a stable (above 60 FPS) linear decline when using AABB's no matter the object count, but when using more than 1500 objects that use an OBB collider, the FPS drops below 50. Anything under 60 FPS is unacceptable for an application, thus, OBB's should only be used when there are 1500 objects or less. 
 
 When using a mix of AABB's and OBB's, the results show that the FPS is higher than just using OBB's, but lower than when just using AABB's. For 500 to 1500 objects, the FPS is the averaged FPS from the separate AABB and OBB tests'.
 
@@ -56,7 +56,7 @@ The Big O Notation is used to check how efficient or inefficient an algorithm is
 
 If you solely look at an AABB algorithm, it always gets executed only once. The algorithm is just one line of code without any loops. The input data is also always only 1, because the input is always one other object, the object the current object is checking if it is colliding with. This would technically mean that the Big O notation for AABB is O(1). However, how many times the algorithm gets called depends on the amount of collide-able objects the octree node contains. Every object needs to get checked against every other object, so the Big O notation is O(N^2), where N equals the amount of objects in the node. Combined, this makes the notation O(1 + N^2).
 
-While an OBB algorithm is more complicated, it also gets called depending on the amount of collide-able objects the scene, which would again produce O(N^2). However, there are a lot of loops in the OBB algorithm. In the worst case scenario, it does 3+3+9 loops, but those loops do not depend on the size of the input, since the input will always be one object. So, where the Big O for AABB was O(1), for OBB it is O(15), since the loop will run 15 times in the worst case scenario. That combined with how many times the method gets called, and the notation is O(15 + N^2). 
+While an OBB algorithm is more complicated, it also gets called depending on the amount of collide-able objects the node, which would again produce O(N^2). However, there are a lot of loops in the OBB algorithm. In the worst case scenario, it does 3+3+9 loops, but those loops do not depend on the size of the input, since the input will always be one object. So, where the Big O for AABB was O(1), for OBB it is O(15), since the loop will run 15 times in the worst case scenario. That combined with how many times the method gets called, and the notation is O(15 + N^2). 
 
 ### Comparing Different Octree Levels
 
@@ -78,4 +78,4 @@ So, the amount of levels an octree should have depends on the the amount of obje
 
 **Big O Notation**
 
-An octree creates its levels recursively. Each time an octree gets created and it has a level higher than 0, it will create 8 new nodes. Those nodes than have a level which is equal to the original level - 1. If they then have a level higher than 0, all of those will create 8 more nodes, and so on, until the level is 0. This means that the Big O notation is O(8N), with N being the number of levels. 
+An octree creates its levels recursively. Each time an octree gets created and it has a level higher than 0, it will create 8 new nodes. Those nodes than have a level which is equal to the original level - 1. If they then still have a level higher than 0, all of those will create 8 more nodes, and so on, until the level is 0. This means that the Big O notation is O(8N), with N being the number of levels. 
